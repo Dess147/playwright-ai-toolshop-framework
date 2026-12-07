@@ -25,10 +25,10 @@ Read all existing spec files in `tests/` to understand:
 
 For each page or component involved in the test steps:
 
-- Read the source code of the relevant page component (e.g., `src/app/(frontend)/blog/[slug]/page.tsx`)
+- Read the source code of the relevant Angular component in the read-only reference clone (e.g., `.reference/practice-software-testing/sprint5/UI/src/app/products/overview/overview.component.html`). For API behaviour, read `sprint5/API/routes/api.php` and the matching controller and form request
 - Read child components that render the elements you need to interact with or assert on
 - Identify reliable locators using the priority from playwright-scripting: `getByRole` > `getByLabel` > `getByText` > `getByPlaceholder` > `getByTestId` > CSS selector
-- If no reliable user-visible locator exists for an element, **add a `data-testid` attribute to the application source code**, then use `getByTestId` in the test
+- If no reliable user-visible locator exists for an element, use its existing `data-test` attribute with `getByTestId`. **Never modify the application source** — it is a third-party app; if neither exists, build a scoped locator and note it in the summary
 
 ### 3. Write the test
 

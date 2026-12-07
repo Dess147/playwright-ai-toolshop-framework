@@ -133,59 +133,55 @@ When adding a new page class:
 
 ## Auth Setup with storageState
 
-Save authenticated sessions to avoid logging in every test:
+Save authenticated sessions to avoid logging in every test. Credentials come from `getToolshopCredentials(role)` (env variables), never hardcoded:
 
 ```typescript
-// tests/auth.setup.ts
+// tests/setup/auth.setup.ts
 import { test as setup, expect } from '@playwright/test'
+import { getToolshopCredentials, type ToolshopRole } from '../../playwright-utils/helpers/credentials'
 
-const studentFile = 'playwright-utils/.auth/student.json'
-const adminFile = 'playwright-utils/.auth/admin.json'
+const authFiles: Record<ToolshopRole, string> = {
+  customer: '.auth/customer.json',
+  admin: '.auth/admin.json',
+}
 
-setup('authenticate as student', async ({ page }) => {
-  await page.goto('/')
-  await page.getByRole('link', { name: 'Log In' }).click()
-  await page.getByRole('textbox', { name: 'Email' }).fill(process.env.STUDENT_EMAIL!)
-  await page.getByLabel('Password').fill(process.env.STUDENT_PASSWORD!)
-  await page.getByRole('button', { name: 'Login', exact: true }).click()
-  await page.waitForURL('**/dashboard')
-  await page.context().storageState({ path: studentFile })
-})
-
-setup('authenticate as admin', async ({ page }) => {
-  await page.goto('/')
-  await page.getByRole('link', { name: 'Log In' }).click()
-  await page.getByRole('textbox', { name: 'Email' }).fill(process.env.ADMIN_EMAIL!)
-  await page.getByLabel('Password').fill(process.env.ADMIN_PASSWORD!)
-  await page.getByRole('button', { name: 'Login', exact: true }).click()
-  await page.waitForURL('**/admin')
-  await page.context().storageState({ path: adminFile })
-})
+for (const role of ['customer', 'admin'] as const) {
+  setup(`authenticate as ${role}`, async ({ page }) => {
+    const { email, password } = getToolshopCredentials(role)
+    await page.goto('/')
+    await page.getByTestId('nav-sign-in').click()
+    await page.getByTestId('email').fill(email)
+    await page.getByTestId('password').fill(password)
+    await page.getByTestId('login-submit').click()
+    await expect(page.getByTestId('page-title')).toBeVisible()
+    await page.context().storageState({ path: authFiles[role] })
+  })
+}
 ```
 
-Auth setup intentionally bypasses the POM — `setup()` blocks run before any test and don't import the `pom` fixture.
+Auth setup intentionally bypasses the POM — `setup()` blocks run before any test and don't import the `pom` fixture. Never use the setup to test wrong passwords: 3 failed logins lock the shared account.
 
 ### Config with Auth Projects
 
 ```typescript
 // playwright.config.ts pattern
 projects: [
-  { name: 'auth-setup', testMatch: 'auth.setup.ts' },
+  { name: 'auth-setup', testMatch: 'setup/auth.setup.ts' },
   {
-    name: 'student-tests',
-    testMatch: 'student/**/*.spec.ts',
-    use: { storageState: 'playwright-utils/.auth/student.json' },
+    name: 'customer',
+    testMatch: 'ui/customer/**/*.spec.ts',
+    use: { storageState: '.auth/customer.json' },
     dependencies: ['auth-setup'],
   },
   {
-    name: 'admin-tests',
-    testMatch: 'admin/**/*.spec.ts',
-    use: { storageState: 'playwright-utils/.auth/admin.json' },
+    name: 'admin',
+    testMatch: 'ui/admin/**/*.spec.ts',
+    use: { storageState: '.auth/admin.json' },
     dependencies: ['auth-setup'],
   },
   {
-    name: 'guest-tests',
-    testMatch: 'guest/**/*.spec.ts',
+    name: 'guest',
+    testMatch: ['ui/*.spec.ts', 'api/**/*.spec.ts'],
     // No storageState — unauthenticated
   },
 ]
@@ -197,30 +193,38 @@ projects: [
 
 ```
 tests/
-  auth.setup.ts              # Auth state persistence (setup project)
-  student/                   # Authenticated student tests
+  setup/
+    auth.setup.ts            # storageState per role (setup project)
+  ui/                        # Browser tests
+    home.spec.ts
     login.spec.ts
-    courses.spec.ts
-    dashboard.spec.ts
-  admin/                     # Authenticated admin tests
-    courses.spec.ts
-    users.spec.ts
-  guest/                     # Unauthenticated tests
-    catalog.spec.ts
-    blog.spec.ts
+    checkout.spec.ts
+  api/                       # API-only tests (no `page`)
+    products.spec.ts
+    auth.spec.ts
 
 playwright-utils/
   fixtures/
-    index.ts                 # `pom` fixture + extended `test` and `expect`
+    index.ts                 # `pom` and `api` fixtures + extended `test` and `expect`
     page-manager.ts          # PageManager — constructs every page object
+    api-manager.ts           # ApiManager — constructs every API client
   pages/
-    home-page.ts
+    header-component.ts
     login-page.ts
-    dashboard-page.ts
-    course-detail-page.ts
+    product-list-page.ts
+    product-detail-page.ts
+  api/
+    auth-api.ts
+    products-api.ts
+  data/
+    user-builder.ts          # Unique users and addresses
   helpers/
-    test-data.ts             # Data factories, utilities
+    credentials.ts           # getToolshopCredentials(role)
 ```
+
+## API-First Test Setup
+
+Create the state a UI test needs (a registered user, a cart with a product, a favorite) through the API clients, then drive only the step under test through the browser. UI setup is slower and fails for reasons unrelated to the test. See `.claude/rules/playwright-api.md` for client conventions.
 
 ## Configuration Best Practices
 
@@ -263,7 +267,7 @@ test.describe('Guest Smoke', () => {
 
   test('User can navigate to blog', async ({ pom }) => {
     await pom.homePage.openBlog()
-    await pom.blogPage.expectArticlesListVisible()
+    await pom.productListPage.expectProductGridVisible()
   })
 })
 ```

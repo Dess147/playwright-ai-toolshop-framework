@@ -13,8 +13,8 @@ paths: [tests/**, playwright-utils/**]
 2. **`getByLabel`** — form inputs with associated labels
 3. **`getByText`** — static text content, link text
 4. **`getByPlaceholder`** — when label is absent
-5. **`getByTestId`** — when semantic selectors can't produce a unique, reliable locator. When `data-testid` is needed but doesn't exist in the source code, **add it to the application component source code** rather than using a fragile alternative locator. Exhaust role, label, text, and placeholder options first — but **always prefer adding `data-testid` over using CSS selectors based on styling classes or structural paths**.
-6. **CSS selector** (`page.locator(...)`) — lowest priority. Acceptable **only** for stable HTML tags used as structural scoping (e.g., `header`, `nav`, `section`, `footer`). **Never use CSS class names** (`.font-bold`, `.grid > div`, `.text-4xl`) as locators — add a `data-testid` to the source code instead.
+5. **`getByTestId`** — when semantic selectors can't produce a unique, reliable locator. The Toolshop UI ships `data-test` attributes on most interactive elements, and `playwright.config.ts` sets `testIdAttribute: 'data-test'`, so `getByTestId('nav-sign-in')` matches `data-test="nav-sign-in"`. Exhaust role, label, text, and placeholder options first — but **always prefer an existing `data-test` over CSS selectors based on styling classes or structural paths**. **Never modify the application source** — it is a third-party app (read-only reference in `.reference/`). If no `data-test` exists, build a scoped locator from role, text, and a stable parent.
+6. **CSS selector** (`page.locator(...)`) — lowest priority. Acceptable **only** for stable HTML tags used as structural scoping (e.g., `header`, `nav`, `section`, `footer`). **Never use CSS class names** (`.font-bold`, `.grid > div`, `.text-4xl`) as locators — use an existing `data-test` or a scoped semantic locator instead.
 
 ```typescript
 // GOOD: role-based (survives UI refactoring)
@@ -113,15 +113,14 @@ A false positive occurs when the intended element is missing but the locator sil
 page.getByRole('button', { name: 'Add to Cart' }).first().click()
 
 // GOOD: scope to the specific pricing card, then find the button within it
-// (add data-testid="pricing-card" to the source code if it doesn't exist)
+// (use an existing data-test on the card container)
 const firstCard = page.getByTestId('pricing-card').nth(0)
 await firstCard.getByRole('button', { name: 'Add to Cart' }).click()
 
 // BAD: asserts price anywhere in the dialog — could match the total instead of the item price
 await expect(page.getByRole('dialog')).toContainText('$99')
 
-// GOOD: scope to the cart item's price element via data-testid
-// (add data-testid="cart-item-price" to the source code if it doesn't exist)
+// GOOD: scope to the cart item's price element via its data-test
 await expect(page.getByRole('dialog').getByTestId('cart-item-price')).toContainText('$99')
 
 // BAD: asserts button visibility anywhere on the page
@@ -468,16 +467,22 @@ const firstCard = page.getByTestId('pricing-card').nth(0)
 const authorAvatar = page.locator('main header [class*="rounded-full"]')
 ```
 
-### `data-testid` Naming
+### `data-test` Values
 
-`data-testid` values must name the **element** (a noun like `button`, `badge`, `checkmark`, `input`, `dialog`), not just a state or action. Use the form `<subject>-<descriptor>-<element>` so the locator is self-explanatory without reading the source.
+`data-test` values are defined by the Toolshop app, not by this project. Use them **exactly as they appear** in the Angular templates under `.reference/practice-software-testing/sprint5/UI/src/app/**/*.html`.
+
+Some values are built from database IDs (e.g. `data-test="brand-{{brand.id}}"`, `data-test="category-{{category.id}}"`). **Never hardcode those IDs** — they are ULIDs that change when the hosted data is reseeded. Locate such elements by their visible label instead.
 
 ```typescript
-// BAD: ends with an action/state — doesn't say what element this is
-page.getByTestId('lesson-completed')
+// BAD: hardcoded database ID inside a data-test value
+page.getByTestId('brand-01JX8Q2KX7...')
 
-// GOOD: includes the element (checkmark) that the testid points to
-page.getByTestId('lesson-completed-checkmark')
+// GOOD: locate the filter checkbox by its visible label
+page.getByTestId('filters').getByRole('checkbox', { name: 'ForgeFlex Tools' })
+
+// GOOD: stable, ID-free data-test values used as-is
+page.getByTestId('nav-sign-in')
+page.getByTestId('cart-total')
 ```
 
 ### Reuse Locator Constants

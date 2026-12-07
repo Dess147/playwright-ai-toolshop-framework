@@ -57,7 +57,7 @@ Walk every changed line against the checklists below. Flag each violation with `
 #### Locators
 - Priority order followed: `getByRole` > `getByLabel` > `getByText` > `getByPlaceholder` > `getByTestId` > CSS (only for stable structural tags, never style classes)
 - No CSS class-name selectors as locators
-- `data-testid` actually exists in the source; if newly added, the value follows the project's naming convention (e.g. ends with the element noun if the project requires it)
+- `data-test` value used by `getByTestId` actually exists in the Angular templates under `.reference/`, and does not embed a hardcoded database ID
 - Locators used with action methods (`click`, `fill`, `check`, `selectOption`) resolve to exactly one element — verify by reading source
 - Repeated UI patterns (cards, rows, list items) are scoped to their container — no `.first()` or unscoped action locators that risk false positives
 - Cross-page navigation captures a value from the source page (e.g. heading text) and asserts it on the destination, not just any element of the destination type

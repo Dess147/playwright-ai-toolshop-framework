@@ -38,7 +38,7 @@ If no POM exists yet, you will bootstrap it in step 5.
 
 For each spec file in scope:
 - Read the spec end-to-end
-- For each page or component the test touches, read the corresponding source (e.g., `src/app/.../page.tsx`) so you understand the real DOM and can pick reliable locators per `playwright-scripting.md`
+- For each page or component the test touches, read the corresponding Angular template (e.g., `.reference/practice-software-testing/sprint5/UI/src/app/.../*.component.html`) so you understand the real DOM and can pick reliable locators per `playwright-scripting.md`
 - Group the test's steps by **the page they operate on** — every navigation marks a method boundary on a different page object
 - For each step group decide:
   - **Reuse** — an existing method already covers it

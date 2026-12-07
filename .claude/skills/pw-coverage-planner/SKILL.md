@@ -40,14 +40,16 @@ If the project has a Playwright rules file (e.g. under `.claude/rules/`), read i
 
 ### 4. Inspect application source code
 
-For each page or component the parent scenario touches, read enough source to identify behavior worth testing:
+For each page or component the parent scenario touches, read enough source to identify behavior worth testing. The Toolshop source lives in the read-only clone at `.reference/practice-software-testing/` (see `CLAUDE.md` for setup); use the `sprint5/` app:
+- UI: `sprint5/UI/src/app/` (Angular components and templates; routes in `app-routing.module.ts`)
+- API: `sprint5/API/routes/api.php`, `app/Http/Controllers/`, `app/Http/Requests/` (validation rules)
 - Page / route / view files that render the UI
 - Child components rendering the interactive elements
 - Server-side endpoints, controllers, or API routers behind those components — input validation schemas reveal field rules; thrown errors and conditional branches reveal negative-path behavior
 - Data layer / schema definitions — uniqueness constraints, enums, nullability, status fields
 - Authorization checks — role guards, ownership checks, middleware
 
-Adapt the search to whatever stack the project uses (any framework, any language, any data layer). The goal is to surface every observable branch a user could hit. Do not infer behavior — read the code.
+If the clone is missing, ask the user to create it (or fall back to Swagger at `https://api.practicesoftwaretesting.com/api/documentation` and the live UI). The goal is to surface every observable branch a user could hit. Do not infer behavior — read the code.
 
 ### 5. Brainstorm test cases across all categories
 
