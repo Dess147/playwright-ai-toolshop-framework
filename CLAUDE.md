@@ -4,7 +4,7 @@ This file provides guidance to Claude Code when working with code in this reposi
 
 ## Project Overview
 
-This repository is a Playwright + TypeScript test automation portfolio project, the sister project of [playwright-ai-framework](https://github.com/Dess147/playwright-ai-framework).
+This repository is a Playwright + TypeScript test automation portfolio project.
 
 The Application Under Test is the **Practice Software Testing Toolshop**, sprint 5:
 
@@ -50,7 +50,7 @@ The hosted app is shared with other testers. These rules apply to every test and
 Completed:
 
 * Phase 1 — Playwright + TypeScript scaffold: config with `BASE_URL`, `testIdAttribute: 'data-test'`, three browser projects, `.env.example`, `getToolshopCredentials(role)` helper.
-* Phase 2 — Claude Code tooling: this file, rules in `.claude/rules/`, and `pw-*` skills in `.claude/skills/` adapted from playwright-ai-framework.
+* Phase 2 — Claude Code tooling: this file, rules in `.claude/rules/`, and `pw-*` skills in `.claude/skills/`.
 
 Planned next steps:
 

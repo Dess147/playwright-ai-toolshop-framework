@@ -15,8 +15,6 @@ The Application Under Test is the **Practice Software Testing Toolshop** (sprint
 
 The application source is not part of this repository. This repository contains only the test framework, tests, configuration, and documentation.
 
-It is the sister project of [playwright-ai-framework](https://github.com/Dess147/playwright-ai-framework), which targets the Conduit app.
-
 ## Technology Stack
 
 * Playwright
@@ -27,7 +25,7 @@ It is the sister project of [playwright-ai-framework](https://github.com/Dess147
 ## Current Status
 
 * Phase 1 — Playwright + TypeScript scaffold: configurable `BASE_URL`, `getByTestId` mapped to the app's `data-test` attribute, three browser projects, environment-based credentials.
-* Phase 2 — Claude Code tooling: `CLAUDE.md`, rules in `.claude/rules/`, and `pw-*` skills in `.claude/skills/` adapted from playwright-ai-framework.
+* Phase 2 — Claude Code tooling: `CLAUDE.md`, rules in `.claude/rules/`, and `pw-*` skills in `.claude/skills/` for planning, writing, auditing, refactoring, and debugging tests.
 
 Next: the first UI and API smoke tests, then CI.
 
