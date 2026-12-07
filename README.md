@@ -26,14 +26,10 @@ It is the sister project of [playwright-ai-framework](https://github.com/Dess147
 
 ## Current Status
 
-Phase 1 (repository setup) is in progress:
+* Phase 1 — Playwright + TypeScript scaffold: configurable `BASE_URL`, `getByTestId` mapped to the app's `data-test` attribute, three browser projects, environment-based credentials.
+* Phase 2 — Claude Code tooling: `CLAUDE.md`, rules in `.claude/rules/`, and `pw-*` skills in `.claude/skills/` adapted from playwright-ai-framework.
 
-* Playwright + TypeScript project with Chromium, Firefox, and WebKit projects
-* Configurable `BASE_URL` (hosted site, the with-bugs site, or a local Docker build)
-* `getByTestId` mapped to the app's `data-test` attribute
-* Environment-based credentials with an automatic skip when they are missing
-
-Next: Claude Code rules and skills, then the first UI and API smoke tests.
+Next: the first UI and API smoke tests, then CI.
 
 ## Installation
 
@@ -78,3 +74,18 @@ npm run report         # open the last HTML report
 ## AI-Assisted Development
 
 Claude Code is used for test planning, generation, auditing, debugging, and refactoring, guided by project-specific rules and skills in `.claude/`. AI-generated changes are reviewed and verified before they are accepted.
+
+Some skills read the application source to choose locators and test cases. Clone it into the gitignored `.reference/` folder (it is licensed for reference only and is never committed):
+
+```bash
+git clone --depth 1 https://github.com/testsmith-io/practice-software-testing.git .reference/practice-software-testing
+```
+
+| Skill | Purpose |
+| --- | --- |
+| `pw-coverage-planner` | Plan positive, negative and edge cases for a feature |
+| `pw-new-test` | Write a test from steps, reading the app source |
+| `pw-new-test-cli` | Write a test by exploring the live site |
+| `pw-test-audit` | Fresh-eyes review of new test changes |
+| `pw-refactor-into-pom` | Move tests onto Page Objects |
+| `pw-debug-test` / `pw-debug-live` / `pw-debug-actions` | Debug failures from a trace, a live session, or a CI run |
