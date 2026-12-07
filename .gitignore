@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Playwright output
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Saved auth state (storageState)
+/.auth/
+
+# Local environment and secrets
+.env
+
+# Local clone of the application source (reference only, never committed)
+/.reference/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Claude Code local settings and debug scratch
+.claude/settings.local.json
+.playwright-cli/
+.pw-ci-debug/
