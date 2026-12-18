@@ -27,7 +27,23 @@ The application source is not part of this repository. This repository contains 
 * Phase 1 — Playwright + TypeScript scaffold: configurable `BASE_URL`, `getByTestId` mapped to the app's `data-test` attribute, three browser projects, environment-based credentials.
 * Phase 2 — Claude Code tooling: `CLAUDE.md`, rules in `.claude/rules/`, and `pw-*` skills in `.claude/skills/` for planning, writing, auditing, refactoring, and debugging tests.
 
-Next: the first UI and API smoke tests, then CI.
+* Phase 3 — smoke tests and minimal CI: home page, customer login, and `/status` and `/products` API checks as flat specs. GitHub Actions runs typecheck and the Chromium tests on pull requests and pushes to `main`.
+
+* Phase 4 — API clients (`StatusApi`, `ProductsApi`, `AuthApi`), an `ApiManager` and the `api` fixture; API specs now use them.
+
+Next (Phase 5): UI coverage with Page Objects.
+
+## Test Suite
+
+| Area | Spec | Covers |
+| --- | --- | --- |
+| UI | `tests/ui/home.spec.ts` | Header, navigation and product list |
+| UI | `tests/ui/login.spec.ts` | Customer login (skips without credentials) |
+| API | `tests/api/status.spec.ts` | `GET /status` |
+| API | `tests/api/products.spec.ts` | `GET /products` shape and pagination |
+| API | `tests/api/auth.spec.ts` | `POST /users/login` token for a customer (skips without credentials) and 401 for an unknown user |
+
+Add `TOOLSHOP_CUSTOMER_EMAIL` and `TOOLSHOP_CUSTOMER_PASSWORD` as repository secrets so the login test runs in CI.
 
 ## Installation
 
@@ -87,3 +103,4 @@ git clone --depth 1 https://github.com/testsmith-io/practice-software-testing.gi
 | `pw-test-audit` | Fresh-eyes review of new test changes |
 | `pw-refactor-into-pom` | Move tests onto Page Objects |
 | `pw-debug-test` / `pw-debug-live` / `pw-debug-actions` | Debug failures from a trace, a live session, or a CI run |
+| `pw-pr-description` | Write a pull request description from the branch diff |
