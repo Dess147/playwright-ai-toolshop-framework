@@ -1,13 +1,12 @@
-import { test, expect } from '@playwright/test';
-
-const apiURL = process.env.API_URL || 'https://api.practicesoftwaretesting.com';
+import { test, expect } from '../../playwright-utils/fixtures';
+import type { Paginated, Product } from '../../playwright-utils/api/products-api';
 
 test.describe('Products API', () => {
-  test('GET /products returns a paginated list of products', async ({ request }) => {
-    const response = await request.get(`${apiURL}/products`);
+  test('GET /products returns a paginated list of products', async ({ api }) => {
+    const response = await api.productsApi.getProducts();
 
     expect(response.status()).toBe(200);
-    const body = await response.json();
+    const body: Paginated<Product> = await response.json();
     expect(body.current_page).toBe(1);
     expect(body.total).toBeGreaterThan(0);
     expect(body.data.length).toBeGreaterThan(0);

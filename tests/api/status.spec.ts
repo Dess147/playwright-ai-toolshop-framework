@@ -1,13 +1,12 @@
-import { test, expect } from '@playwright/test';
-
-const apiURL = process.env.API_URL || 'https://api.practicesoftwaretesting.com';
+import { test, expect } from '../../playwright-utils/fixtures';
+import type { Status } from '../../playwright-utils/api/status-api';
 
 test.describe('Status API', () => {
-  test('GET /status reports the application is running', async ({ request }) => {
-    const response = await request.get(`${apiURL}/status`);
+  test('GET /status reports the application is running', async ({ api }) => {
+    const response = await api.statusApi.getStatus();
 
     expect(response.status()).toBe(200);
-    const body = await response.json();
+    const body: Status = await response.json();
     expect(body).toMatchObject({ app_name: 'Toolshop', version: expect.any(String) });
   });
 });
