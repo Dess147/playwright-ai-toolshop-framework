@@ -107,6 +107,7 @@ Always use the existing npm scripts when an appropriate script is available.
 * `.github/workflows/playwright.yml` — CI: typecheck and Chromium smoke tests on PRs and `main`; needs the `TOOLSHOP_CUSTOMER_*` repository secrets for the login test (it skips without them).
 * `playwright-utils/` — support code: `helpers/` (credentials), `api/` (API clients), `fixtures/` (`ApiManager`, `api` fixture), and later `pages/`, `data/`. See `.claude/rules/playwright-architecture.md`.
 * `.claude/rules/` — `playwright-scripting.md` (locators, assertions, structure), `playwright-architecture.md` (POM, fixtures, auth), `playwright-api.md` (API clients and API tests).
+* `.claude/agents/` — `pw-code-reviewer` (read-only code review sub-agent; run on demand by commenting `/review` on a pull request, via `.github/workflows/claude-review.yml`, which needs the `ANTHROPIC_API_KEY` repository secret).
 * `.claude/skills/` — `pw-coverage-planner`, `pw-new-test`, `pw-new-test-cli`, `pw-test-audit`, `pw-refactor-into-pom`, `pw-debug-test`, `pw-debug-live`, `pw-debug-actions`, `pw-pr-description`.
 * `.claude/pw-plans/` — coverage plans written by `pw-coverage-planner`.
 * `.reference/` — gitignored clone of the application source.
