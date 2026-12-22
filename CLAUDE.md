@@ -52,11 +52,11 @@ Completed:
 * Phase 1 — Playwright + TypeScript scaffold: config with `BASE_URL`, `testIdAttribute: 'data-test'`, three browser projects, `.env.example`, `getToolshopCredentials(role)` helper.
 * Phase 2 — Claude Code tooling: this file, rules in `.claude/rules/`, and `pw-*` skills in `.claude/skills/`.
 * Phase 3 — first smoke tests (flat specs) and minimal CI: `tests/ui/home.spec.ts`, `tests/ui/login.spec.ts` (customer login), `tests/api/status.spec.ts`, `tests/api/products.spec.ts`; `.github/workflows/playwright.yml` runs typecheck and the Chromium tests on pull requests and pushes to `main`. All pass on Chromium, Firefox and WebKit. `@playwright/cli` is a devDependency for the `pw-new-test-cli` skill.
-* Phase 4 — API clients and the `api` fixture: `StatusApi`, `ProductsApi`, `AuthApi` in `playwright-utils/api/`, constructed by `ApiManager` (`playwright-utils/fixtures/api-manager.ts`, the single place that reads `API_URL`) and exposed through the `api` fixture in `playwright-utils/fixtures/index.ts`. API specs import `test`/`expect` from `playwright-utils/fixtures`; added `tests/api/auth.spec.ts`. UI specs are still flat and use `@playwright/test` directly.
+* Phase 4 — API clients and the `api` fixture: `StatusApi`, `ProductsApi`, `AuthApi` in `playwright-utils/api/`, constructed by `ApiManager` (`playwright-utils/fixtures/api-manager.ts`, the single place that reads `API_URL`) and exposed through the `api` fixture in `playwright-utils/fixtures/index.ts`. API specs import `test`/`expect` from `playwright-utils/fixtures`; added `tests/api/auth.spec.ts`. UI specs were still flat at this point.
 
 Current phase:
 
-* Phase 5 — UI coverage with Page Objects, a `PageManager` and the `pom` fixture, once duplication appears in UI tests (use `pw-coverage-planner`, then `pw-new-test`).
+* Phase 5 — UI coverage with Page Objects (in progress). Done: `PageManager` (`playwright-utils/fixtures/page-manager.ts`) and the `pom` fixture next to `api` in `playwright-utils/fixtures/index.ts`; page objects `HomePage`, `LoginPage`, `AccountPage`, `HeaderComponent` in `playwright-utils/pages/`; `home.spec.ts` and `login.spec.ts` migrated to `pom`. Remaining: search, product details, sort/filter and cart specs from the plan `.claude/pw-plans/phase-5-ui-browsing-pom.md` (use `pw-new-test` per case; add a page object only when a test needs it).
 
 Next steps:
 
@@ -105,7 +105,7 @@ Always use the existing npm scripts when an appropriate script is available.
 * `tsconfig.json` — TypeScript configuration.
 * `tests/ui/` — UI tests. `tests/api/` — API tests. `tests/setup/` — setup projects (from Phase 6).
 * `.github/workflows/playwright.yml` — CI: typecheck and Chromium smoke tests on PRs and `main`; needs the `TOOLSHOP_CUSTOMER_*` repository secrets for the login test (it skips without them).
-* `playwright-utils/` — support code: `helpers/` (credentials), `api/` (API clients), `fixtures/` (`ApiManager`, `api` fixture), and later `pages/`, `data/`. See `.claude/rules/playwright-architecture.md`.
+* `playwright-utils/` — support code: `helpers/` (credentials), `api/` (API clients), `fixtures/` (`ApiManager`, `PageManager`, `api` and `pom` fixtures), `pages/` (page objects), and later `data/`. See `.claude/rules/playwright-architecture.md`.
 * `.claude/rules/` — `playwright-scripting.md` (locators, assertions, structure), `playwright-architecture.md` (POM, fixtures, auth), `playwright-api.md` (API clients and API tests).
 * `.claude/skills/` — `pw-coverage-planner`, `pw-new-test`, `pw-new-test-cli`, `pw-test-audit`, `pw-refactor-into-pom`, `pw-debug-test`, `pw-debug-live`, `pw-debug-actions`, `pw-pr-description`.
 * `.claude/pw-plans/` — coverage plans written by `pw-coverage-planner`.

@@ -31,7 +31,9 @@ The application source is not part of this repository. This repository contains 
 
 * Phase 4 — API clients (`StatusApi`, `ProductsApi`, `AuthApi`), an `ApiManager` and the `api` fixture; API specs now use them.
 
-Next (Phase 5): UI coverage with Page Objects.
+* Phase 5 (in progress) — UI coverage with Page Objects: `PageManager` and the `pom` fixture, page objects for home, login, account and the header; the home and login specs use them. Search, product details, sort/filter and cart specs are planned in `.claude/pw-plans/phase-5-ui-browsing-pom.md`.
+
+Next (Phase 6): `storageState` auth reuse and test data builders.
 
 ## Test Suite
 
