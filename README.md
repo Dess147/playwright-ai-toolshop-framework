@@ -31,7 +31,7 @@ The application source is not part of this repository. This repository contains 
 
 * Phase 4 — API clients (`StatusApi`, `ProductsApi`, `AuthApi`), an `ApiManager` and the `api` fixture; API specs now use them.
 
-* Phase 5 (in progress) — UI coverage with Page Objects: `PageManager` and the `pom` fixture, page objects for home, login, account and the header; the home and login specs use them. Search, product details, sort/filter and cart specs are planned in `.claude/pw-plans/phase-5-ui-browsing-pom.md`.
+* Phase 5 (P0 done) — UI coverage with Page Objects: `PageManager` and the `pom` fixture, page objects for home, login, account, header, product list, product details and cart. Specs cover login, search, product details and add to cart; the P1/P2 cases are planned in `.claude/pw-plans/phase-5-ui-browsing-pom.md`.
 
 Next (Phase 6): `storageState` auth reuse and test data builders.
 
@@ -41,6 +41,9 @@ Next (Phase 6): `storageState` auth reuse and test data builders.
 | --- | --- | --- |
 | UI | `tests/ui/home.spec.ts` | Header, navigation and product list |
 | UI | `tests/ui/login.spec.ts` | Customer login (skips without credentials) |
+| UI | `tests/ui/products.spec.ts` | Search for a product by name |
+| UI | `tests/ui/product-details.spec.ts` | Open product details from the list |
+| UI | `tests/ui/cart.spec.ts` | Add a product to the cart and see it in the cart |
 | API | `tests/api/status.spec.ts` | `GET /status` |
 | API | `tests/api/products.spec.ts` | `GET /products` shape and pagination |
 | API | `tests/api/auth.spec.ts` | `POST /users/login` token for a customer (skips without credentials) and 401 for an unknown user |
