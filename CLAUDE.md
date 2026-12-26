@@ -53,14 +53,14 @@ Completed:
 * Phase 2 — Claude Code tooling: this file, rules in `.claude/rules/`, and `pw-*` skills in `.claude/skills/`.
 * Phase 3 — first smoke tests (flat specs) and minimal CI: `tests/ui/home.spec.ts`, `tests/ui/login.spec.ts` (customer login), `tests/api/status.spec.ts`, `tests/api/products.spec.ts`; `.github/workflows/playwright.yml` runs typecheck and the Chromium tests on pull requests and pushes to `main`. All pass on Chromium, Firefox and WebKit. `@playwright/cli` is a devDependency for the `pw-new-test-cli` skill.
 * Phase 4 — API clients and the `api` fixture: `StatusApi`, `ProductsApi`, `AuthApi` in `playwright-utils/api/`, constructed by `ApiManager` (`playwright-utils/fixtures/api-manager.ts`, the single place that reads `API_URL`) and exposed through the `api` fixture in `playwright-utils/fixtures/index.ts`. API specs import `test`/`expect` from `playwright-utils/fixtures`; added `tests/api/auth.spec.ts`. UI specs were still flat at this point.
+* Phase 5 — UI coverage with Page Objects: `PageManager` (`playwright-utils/fixtures/page-manager.ts`) and the `pom` fixture next to `api` in `playwright-utils/fixtures/index.ts`; page objects `HomePage`, `LoginPage`, `AccountPage`, `HeaderComponent`, `ProductListPage`, `ProductDetailPage`, `CartPage` in `playwright-utils/pages/`. All UI specs use `pom`: `home`, `login` (login, unknown-email error, signed-out `/account` redirect), `products` (search, no results, reset search, sort, category and brand filter, paging), `product-details` and `cart` (add, quantity, update, remove). The coverage plan `.claude/pw-plans/phase-5-ui-browsing-pom.md` is done for P0, P1 and the confirmed P2 cases; two P2 cases stay deferred until their open questions are answered (search with spaces/case, out-of-stock product). Checkout and registration were left for Phase 6.
 
 Current phase:
 
-* Phase 5 — UI coverage with Page Objects (P0, P1 and the confirmed P2 cases done; two P2 cases wait on open questions). Done: `PageManager` and the `pom` fixture next to `api`; page objects `HomePage`, `LoginPage`, `AccountPage`, `HeaderComponent`, `ProductListPage`, `ProductDetailPage`, `CartPage` in `playwright-utils/pages/`; specs `home`, `login`, `products` (search, no results, reset search, sort, category and brand filter, paging), `product-details` and `cart` (add, quantity, update, remove) use `pom`. Remaining: search with spaces/case and out-of-stock handling, both marked `?` in `.claude/pw-plans/phase-5-ui-browsing-pom.md`.
+* Phase 6 — `storageState` auth reuse (`tests/setup/auth.setup.ts`, per-role projects) and test data builders (`playwright-utils/data/`). Start with `pw-coverage-planner` for checkout and registration, using API-first setup.
 
 Next steps:
 
-* Phase 6 — `storageState` auth reuse and test data builders.
 * Phase 7 — CI hardening (Chromium on PRs, all browsers nightly, tags, reports).
 
 ## Commands

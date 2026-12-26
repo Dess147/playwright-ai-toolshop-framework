@@ -31,9 +31,9 @@ The application source is not part of this repository. This repository contains 
 
 * Phase 4 — API clients (`StatusApi`, `ProductsApi`, `AuthApi`), an `ApiManager` and the `api` fixture; API specs now use them.
 
-* Phase 5 (P0, P1 and confirmed P2 done) — UI coverage with Page Objects: `PageManager` and the `pom` fixture, page objects for home, login, account, header, product list, product details and cart. Specs cover login (including an unknown email and the signed-out account redirect), search, no results, reset search, sorting, category and brand filters, paging, product details and the cart. Two P2 cases (search spaces/case, out-of-stock) wait on open questions in `.claude/pw-plans/phase-5-ui-browsing-pom.md`.
+* Phase 5 — UI coverage with Page Objects: a `PageManager` and the `pom` fixture, with page objects for home, login, account, header, product list, product details and cart. All UI specs use them and cover login (including an unknown email and the signed-out account redirect), search, no results, reset search, sorting, category and brand filters, paging, product details and the cart. Two low-priority cases (search with spaces/case, out-of-stock products) are deferred in `.claude/pw-plans/phase-5-ui-browsing-pom.md`.
 
-Next (Phase 6): `storageState` auth reuse and test data builders.
+Next (Phase 6): `storageState` auth reuse and test data builders, then checkout and registration. After that (Phase 7): CI hardening.
 
 ## Test Suite
 
