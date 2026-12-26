@@ -12,4 +12,21 @@ test.describe('Cart', () => {
     await pom.headerComponent.openCart();
     await pom.cartPage.expectProductInCart(name, 1, unitPrice);
   });
+
+  test('User can change the quantity before adding a product to the cart', async ({ pom }) => {
+    await pom.productListPage.openFirstInStockProduct();
+    const { name, unitPrice } = await pom.productDetailPage.addToCart(3);
+    await pom.headerComponent.openCart();
+    await pom.cartPage.expectProductInCart(name, 3, unitPrice);
+  });
+
+  test('User can update the quantity and remove a product in the cart', async ({ pom }) => {
+    await pom.productListPage.openFirstInStockProduct();
+    const { name, unitPrice } = await pom.productDetailPage.addToCart();
+    await pom.headerComponent.openCart();
+    await pom.cartPage.updateQuantity(name, 2);
+    await pom.cartPage.expectProductInCart(name, 2, unitPrice);
+    await pom.cartPage.removeProduct(name);
+    await pom.cartPage.expectCartEmpty();
+  });
 });
