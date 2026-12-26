@@ -17,4 +17,13 @@ export class HeaderComponent {
   async expectSignedIn() {
     await expect(this.page.getByTestId('nav-sign-in')).toBeHidden();
   }
+
+  async openCart() {
+    await this.page.getByTestId('nav-cart').click();
+    await expect(this.page).toHaveURL(/\/checkout$/);
+  }
+
+  async expectCartQuantity(quantity: number) {
+    await expect(this.page.getByTestId('cart-quantity')).toHaveText(String(quantity));
+  }
 }
