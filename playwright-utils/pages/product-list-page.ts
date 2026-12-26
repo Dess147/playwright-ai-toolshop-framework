@@ -18,8 +18,10 @@ export class ProductListPage {
   }
 
   async searchForProduct(searchTerm: string) {
+    const searchResponse = this.page.waitForResponse((response) => response.url().endsWith('/products/search'));
     await this.page.getByTestId('search-query').fill(searchTerm);
     await this.page.getByTestId('search-submit').click();
+    expect((await searchResponse).status()).toBe(200);
     await expect(this.page.getByTestId('search-term')).toHaveText(searchTerm);
   }
 
@@ -33,7 +35,7 @@ export class ProductListPage {
   async sortBy(optionLabel: string) {
     const sortedResponse = this.page.waitForResponse((response) => response.url().endsWith('/products') && (response.request().postData() ?? '').includes('"sort"'));
     await this.page.getByTestId('sort').selectOption({ label: optionLabel });
-    await sortedResponse;
+    expect((await sortedResponse).status()).toBe(200);
   }
 
   async expectPricesSorted(order: 'ascending' | 'descending') {
@@ -50,8 +52,19 @@ export class ProductListPage {
     return this.page.getByTestId('product-name').allInnerTexts();
   }
 
-  async toggleCategory(categoryName: string) {
-    await this.page.getByRole('checkbox', { name: categoryName, exact: true }).click();
+  async toggleFilter(optionName: string) {
+    await this.page.getByRole('checkbox', { name: optionName, exact: true }).click();
+  }
+
+  async resetSearch() {
+    await this.page.getByTestId('search-reset').click();
+    await expect(this.page.getByTestId('search-caption')).toBeHidden();
+  }
+
+  async goToPage(pageNumber: number) {
+    const productsResponse = this.page.waitForResponse((response) => response.url().endsWith('/products') && response.ok());
+    await this.page.getByRole('button', { name: `Page-${pageNumber}` }).click();
+    await productsResponse;
   }
 
   async expectProductNames(expectedNames: string[]) {

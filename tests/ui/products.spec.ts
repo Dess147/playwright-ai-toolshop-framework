@@ -18,6 +18,13 @@ test.describe('Product search', () => {
     await pom.productListPage.searchForProduct(searchTerm);
     await pom.productListPage.expectNoResults();
   });
+
+  test('User can reset a search', async ({ pom }) => {
+    const allProductNames = await pom.productListPage.readProductNames();
+    await pom.productListPage.searchForProduct(allProductNames[0].split(' ').at(-1)!);
+    await pom.productListPage.resetSearch();
+    await pom.productListPage.expectProductNames(allProductNames);
+  });
 });
 
 test.describe('Product sorting and filtering', () => {
@@ -34,9 +41,23 @@ test.describe('Product sorting and filtering', () => {
 
   test('User can filter products by category', async ({ pom }) => {
     const allProductNames = await pom.productListPage.readProductNames();
-    await pom.productListPage.toggleCategory('Other');
+    await pom.productListPage.toggleFilter('Other');
     await pom.productListPage.expectProductNamesChangedFrom(allProductNames);
-    await pom.productListPage.toggleCategory('Other');
+    await pom.productListPage.toggleFilter('Other');
     await pom.productListPage.expectProductNames(allProductNames);
+  });
+
+  test('User can filter products by brand', async ({ pom }) => {
+    const allProductNames = await pom.productListPage.readProductNames();
+    await pom.productListPage.toggleFilter('MightyCraft Hardware');
+    await pom.productListPage.expectProductNamesChangedFrom(allProductNames);
+    await pom.productListPage.toggleFilter('MightyCraft Hardware');
+    await pom.productListPage.expectProductNames(allProductNames);
+  });
+
+  test('User can page through the product list', async ({ pom }) => {
+    const firstPageProductNames = await pom.productListPage.readProductNames();
+    await pom.productListPage.goToPage(2);
+    await pom.productListPage.expectProductNamesChangedFrom(firstPageProductNames);
   });
 });

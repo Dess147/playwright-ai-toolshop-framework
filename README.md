@@ -31,7 +31,7 @@ The application source is not part of this repository. This repository contains 
 
 * Phase 4 — API clients (`StatusApi`, `ProductsApi`, `AuthApi`), an `ApiManager` and the `api` fixture; API specs now use them.
 
-* Phase 5 (P0 and P1 done) — UI coverage with Page Objects: `PageManager` and the `pom` fixture, page objects for home, login, account, header, product list, product details and cart. Specs cover login (including an unknown email and the signed-out account redirect), search, no results, sorting, category filter, product details and the cart; the P2 cases are planned in `.claude/pw-plans/phase-5-ui-browsing-pom.md`.
+* Phase 5 (P0, P1 and confirmed P2 done) — UI coverage with Page Objects: `PageManager` and the `pom` fixture, page objects for home, login, account, header, product list, product details and cart. Specs cover login (including an unknown email and the signed-out account redirect), search, no results, reset search, sorting, category and brand filters, paging, product details and the cart. Two P2 cases (search spaces/case, out-of-stock) wait on open questions in `.claude/pw-plans/phase-5-ui-browsing-pom.md`.
 
 Next (Phase 6): `storageState` auth reuse and test data builders.
 
@@ -41,7 +41,7 @@ Next (Phase 6): `storageState` auth reuse and test data builders.
 | --- | --- | --- |
 | UI | `tests/ui/home.spec.ts` | Header, navigation and product list |
 | UI | `tests/ui/login.spec.ts` | Customer login (skips without credentials), unknown-email error, signed-out `/account` redirect |
-| UI | `tests/ui/products.spec.ts` | Search by name, no results, sort by price, category filter |
+| UI | `tests/ui/products.spec.ts` | Search by name, no results, reset search, sort by price, category and brand filter, paging |
 | UI | `tests/ui/product-details.spec.ts` | Open product details from the list |
 | UI | `tests/ui/cart.spec.ts` | Add to cart, choose quantity, update quantity, remove |
 | API | `tests/api/status.spec.ts` | `GET /status` |

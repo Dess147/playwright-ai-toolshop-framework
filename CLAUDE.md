@@ -56,7 +56,7 @@ Completed:
 
 Current phase:
 
-* Phase 5 — UI coverage with Page Objects (P0 and P1 cases done, P2 remain). Done: `PageManager` and the `pom` fixture next to `api`; page objects `HomePage`, `LoginPage`, `AccountPage`, `HeaderComponent`, `ProductListPage`, `ProductDetailPage`, `CartPage` in `playwright-utils/pages/`; specs `home`, `login`, `products` (search, no results, sort, category filter), `product-details` and `cart` (add, quantity, update, remove) use `pom`. Remaining: P2 cases (brand filter, search reset, search case/spaces, paging, out-of-stock) in `.claude/pw-plans/phase-5-ui-browsing-pom.md`.
+* Phase 5 — UI coverage with Page Objects (P0, P1 and the confirmed P2 cases done; two P2 cases wait on open questions). Done: `PageManager` and the `pom` fixture next to `api`; page objects `HomePage`, `LoginPage`, `AccountPage`, `HeaderComponent`, `ProductListPage`, `ProductDetailPage`, `CartPage` in `playwright-utils/pages/`; specs `home`, `login`, `products` (search, no results, reset search, sort, category and brand filter, paging), `product-details` and `cart` (add, quantity, update, remove) use `pom`. Remaining: search with spaces/case and out-of-stock handling, both marked `?` in `.claude/pw-plans/phase-5-ui-browsing-pom.md`.
 
 Next steps:
 
