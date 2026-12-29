@@ -44,17 +44,30 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
+    /* Logs in once per role and saves the session to `.auth/` (gitignored). */
+    { name: 'auth-setup', testMatch: 'setup/auth.setup.ts' },
+    /* Unauthenticated specs on every browser. */
     {
       name: 'chromium',
+      testIgnore: ['setup/**', 'ui/customer/**'],
       use: { ...devices['Desktop Chrome'] },
     },
     {
       name: 'firefox',
+      testIgnore: ['setup/**', 'ui/customer/**'],
       use: { ...devices['Desktop Firefox'] },
     },
     {
       name: 'webkit',
+      testIgnore: ['setup/**', 'ui/customer/**'],
       use: { ...devices['Desktop Safari'] },
+    },
+    /* Signed-in customer specs reuse the saved session (Chromium only). */
+    {
+      name: 'customer',
+      testMatch: 'ui/customer/**/*.spec.ts',
+      use: { ...devices['Desktop Chrome'], storageState: '.auth/customer.json' },
+      dependencies: ['auth-setup'],
     },
   ],
 });
