@@ -6,6 +6,28 @@
 **Suggested file:** `tests/ui/products.spec.ts`, `tests/ui/product-details.spec.ts`, `tests/ui/cart.spec.ts` (new); `home.spec.ts` and `login.spec.ts` (existing, migrated to `pom`)
 **Existing related tests:** "User sees the shop header and navigation on the home page", "User sees a list of products on the home page", "Customer can log in with valid credentials"
 
+## Status
+Implemented in PRs #6, #7 and #8.
+
+| Case | Priority | Status | Where |
+| --- | --- | --- | --- |
+| 1, 2 Home and login via pom | P0 | Done | `home.spec.ts`, `login.spec.ts` |
+| 3 Search by name | P0 | Done | `products.spec.ts` |
+| 4 Open product details | P0 | Done | `product-details.spec.ts` |
+| 5 Add to cart | P0 | Done | `cart.spec.ts` |
+| 6 Sort by price | P1 | Done | `products.spec.ts` |
+| 7 Category filter | P1 | Done | `products.spec.ts` |
+| 9 Quantity before adding | P1 | Done | `cart.spec.ts` |
+| 10 Update quantity and remove | P1 | Done | `cart.spec.ts` |
+| 14 No results | P1 | Done | `products.spec.ts` |
+| 16 Account redirect when signed out | P1 | Done | `login.spec.ts` |
+| 17 Unknown email error | P1 | Done | `login.spec.ts` |
+| 8 Brand filter | P2 | Done | `products.spec.ts` |
+| 11 Reset search | P2 | Done | `products.spec.ts` |
+| 13 Paging | P2 | Done | `products.spec.ts` |
+| 12 Search with spaces or case | P2 | Deferred (open question) | — |
+| 15 Out-of-stock product | P2 | Deferred (open question) | — |
+
 ## Assumptions
 - Source was read from GitHub (sprint5); `.reference/` is not cloned locally. The live site wins on any difference.
 - Checkout (address, payment, order) is out of this phase: it needs an authenticated session (Phase 6 storageState) and creates orders on the shared app.
