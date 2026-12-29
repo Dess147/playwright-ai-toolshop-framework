@@ -19,6 +19,16 @@ export class RegisterPage {
   constructor(private page: Page) {}
 
   async registerCustomer(customer: NewCustomer) {
+    await this.fillAndSubmit(customer);
+    await expect(this.page).toHaveURL(/\/auth\/login$/);
+  }
+
+  async submitInvalidRegistration(customer: NewCustomer) {
+    await this.fillAndSubmit(customer);
+    await expect(this.page).toHaveURL(/\/auth\/register$/);
+  }
+
+  private async fillAndSubmit(customer: NewCustomer) {
     await this.page.getByTestId('first-name').fill(customer.firstName);
     await this.page.getByTestId('last-name').fill(customer.lastName);
     await this.page.getByTestId('dob').fill(customer.dateOfBirth);
@@ -32,7 +42,6 @@ export class RegisterPage {
     await this.page.getByTestId('email').fill(customer.email);
     await this.page.getByTestId('password').fill(customer.password);
     await this.page.getByTestId('register-submit').click();
-    await expect(this.page).toHaveURL(/\/auth\/login$/);
   }
 
   async submitEmptyForm() {
@@ -44,5 +53,16 @@ export class RegisterPage {
     for (const fieldTestId of fieldTestIds) {
       await expect(this.page.getByTestId(`${fieldTestId}-error`)).toBeVisible();
     }
+  }
+
+  async expectFieldErrors(messagesByFieldTestId: Record<string, string>) {
+    for (const [fieldTestId, message] of Object.entries(messagesByFieldTestId)) {
+      await expect(this.page.getByTestId(`${fieldTestId}-error`)).toContainText(message);
+    }
+  }
+
+  async expectRegistrationError(message: string) {
+    await expect(this.page.getByTestId('register-error')).toContainText(message);
+    await expect(this.page).toHaveURL(/\/auth\/register$/);
   }
 }
