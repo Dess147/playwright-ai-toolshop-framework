@@ -13,6 +13,19 @@ export class CheckoutPage {
 
   async payWithCashOnDelivery() {
     await this.page.getByTestId('payment-method').selectOption('cash-on-delivery');
+    await this.confirmPayment();
+  }
+
+  async payWithCreditCard(card: { number: string; expirationDate: string; cvv: string; holderName: string }) {
+    await this.page.getByTestId('payment-method').selectOption('credit-card');
+    await this.page.getByTestId('credit_card_number').fill(card.number);
+    await this.page.getByTestId('expiration_date').fill(card.expirationDate);
+    await this.page.getByTestId('cvv').fill(card.cvv);
+    await this.page.getByTestId('card_holder_name').fill(card.holderName);
+    await this.confirmPayment();
+  }
+
+  private async confirmPayment() {
     await this.page.getByTestId('finish').click();
     await expect(this.page.getByTestId('payment-success-message')).toBeVisible();
     await this.page.getByTestId('finish').click();
