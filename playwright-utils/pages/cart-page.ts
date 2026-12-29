@@ -34,6 +34,6 @@ export class CartPage {
 
   async proceedToCheckout() {
     await this.page.getByTestId('proceed-1').click();
-    await expect(this.page.getByTestId('proceed-2')).toBeVisible();
+    await expect(this.page.getByTestId('proceed-1')).toBeHidden();
   }
 }
