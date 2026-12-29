@@ -11,7 +11,7 @@ Implemented on branch `phase-6-registration-checkout`.
 
 | Case | Priority | Status | Where |
 | --- | --- | --- | --- |
-| 1 Register and log in | P0 | Done | `register.spec.ts` |
+| 1 Register and log in | P0 | Done (login verified through the API: Cloudflare challenges the post-register page reload on CI) | `register.spec.ts` |
 | 2 Cash on delivery | P0 | Done | `checkout.spec.ts` |
 | 11 Empty registration form | P0 | Done | `register.spec.ts` |
 | 20, 21 Auth setup and guest specs unaffected | P0 | Done | `auth.setup.ts`, `customer/account.spec.ts` |

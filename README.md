@@ -33,7 +33,7 @@ The application source is not part of this repository. This repository contains 
 
 * Phase 5 — UI coverage with Page Objects: a `PageManager` and the `pom` fixture, with page objects for home, login, account, header, product list, product details and cart. All UI specs use them and cover login (including an unknown email and the signed-out account redirect), search, no results, reset search, sorting, category and brand filters, paging, product details and the cart. Two low-priority cases (search with spaces/case, out-of-stock products) are deferred in `.claude/pw-plans/phase-5-ui-browsing-pom.md`.
 
-* Phase 6 — auth reuse, API-first setup, registration and checkout. A setup project logs in as the customer once and saves the session (`storageState`), and a `customer` project runs specs signed in. `UsersApi` and `CartsApi` and the user builders create a customer and a cart through the API; the `customerWithCart` and `guestWithCart` fixtures seed that state into the browser, so checkout tests drive only the steps under test. New specs cover registration (success, required fields, duplicate email, under 18, format errors, weak passwords) and checkout (cash on delivery, credit card, invalid card, guest). Remaining lower-priority cases are listed in `.claude/pw-plans/phase-6-checkout-registration.md`.
+* Phase 6 — auth reuse, API-first setup, registration and checkout. A setup project logs in as the customer once and saves the session (`storageState`), and a `customer` project runs specs signed in. `UsersApi` and `CartsApi` and the user builders create a customer and a cart through the API; the `customerWithCart` and `guestWithCart` fixtures seed that state into the browser, so checkout tests drive only the steps under test. New specs cover registration (success verified through API login, required fields, duplicate email, under 18, format errors, weak passwords) and checkout (cash on delivery, credit card, invalid card, guest). Remaining lower-priority cases are listed in `.claude/pw-plans/phase-6-checkout-registration.md`.
 
 Next (Phase 7): CI hardening — Chromium on pull requests, all browsers nightly, tags and reports. CI does not run the `customer` project yet.
 
@@ -46,7 +46,7 @@ Next (Phase 7): CI hardening — Chromium on pull requests, all browsers nightly
 | UI | `tests/ui/products.spec.ts` | Search by name, no results, reset search, sort by price, category and brand filter, paging |
 | UI | `tests/ui/product-details.spec.ts` | Open product details from the list |
 | UI | `tests/ui/cart.spec.ts` | Add to cart, choose quantity, update quantity, remove |
-| UI | `tests/ui/register.spec.ts` | Register and log in, required fields, duplicate email, under 18, email/phone/postal code format, weak passwords |
+| UI | `tests/ui/register.spec.ts` | Register (new account verified through API login), required fields, duplicate email, under 18, email/phone/postal code format, weak passwords |
 | UI | `tests/ui/checkout.spec.ts` | Cash on delivery, credit card, invalid card details, guest checkout (API-created user and cart) |
 | UI (customer) | `tests/ui/customer/account.spec.ts` | Signed-in customer session from the saved `storageState` |
 | API | `tests/api/status.spec.ts` | `GET /status` |
