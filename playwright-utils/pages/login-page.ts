@@ -15,6 +15,11 @@ export class LoginPage {
     await expect(this.page).toHaveURL(/\/account$/);
   }
 
+  async openRegister() {
+    await this.page.getByTestId('register-link').click();
+    await expect(this.page).toHaveURL(/\/auth\/register$/);
+  }
+
   async expectLoginError(message: string) {
     await expect(this.page.getByTestId('login-error')).toContainText(message);
     await expect(this.page).toHaveURL(/\/auth\/login$/);

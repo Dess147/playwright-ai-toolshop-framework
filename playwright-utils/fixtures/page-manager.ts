@@ -6,6 +6,7 @@ import { HomePage } from '../pages/home-page';
 import { LoginPage } from '../pages/login-page';
 import { ProductDetailPage } from '../pages/product-detail-page';
 import { ProductListPage } from '../pages/product-list-page';
+import { RegisterPage } from '../pages/register-page';
 
 export class PageManager {
   readonly accountPage: AccountPage;
@@ -15,6 +16,7 @@ export class PageManager {
   readonly loginPage: LoginPage;
   readonly productDetailPage: ProductDetailPage;
   readonly productListPage: ProductListPage;
+  readonly registerPage: RegisterPage;
 
   constructor(page: Page) {
     this.accountPage = new AccountPage(page);
@@ -24,5 +26,6 @@ export class PageManager {
     this.loginPage = new LoginPage(page);
     this.productDetailPage = new ProductDetailPage(page);
     this.productListPage = new ProductListPage(page);
+    this.registerPage = new RegisterPage(page);
   }
 }
