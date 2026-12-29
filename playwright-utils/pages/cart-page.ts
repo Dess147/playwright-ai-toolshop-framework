@@ -27,4 +27,9 @@ export class CartPage {
   async expectCartEmpty() {
     await expect(this.page.getByText('The cart is empty. Nothing to display.')).toBeVisible();
   }
+
+  async proceedToCheckout() {
+    await this.page.getByTestId('proceed-1').click();
+    await expect(this.page.getByTestId('proceed-2')).toBeVisible();
+  }
 }

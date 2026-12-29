@@ -9,6 +9,7 @@ export interface RegisterUserPayload {
   password: string;
   address: {
     street: string;
+    house_number?: string;
     city: string;
     state: string;
     country: string;
