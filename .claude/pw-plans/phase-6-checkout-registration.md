@@ -6,6 +6,31 @@
 **Suggested files:** `tests/ui/register.spec.ts` (new), `tests/ui/customer/checkout.spec.ts` (new), `tests/setup/auth.setup.ts` (new), `tests/api/users.spec.ts` (new, optional)
 **Existing related tests:** "Customer can log in with valid credentials", "User sees error for unknown email", signed-out `/account` redirect, cart add/update/remove (`cart.spec.ts`), `AuthApi.login`
 
+## Status
+Implemented on branch `phase-6-registration-checkout`.
+
+| Case | Priority | Status | Where |
+| --- | --- | --- | --- |
+| 1 Register and log in | P0 | Done | `register.spec.ts` |
+| 2 Cash on delivery | P0 | Done | `checkout.spec.ts` |
+| 11 Empty registration form | P0 | Done | `register.spec.ts` |
+| 20, 21 Auth setup and guest specs unaffected | P0 | Done | `auth.setup.ts`, `customer/account.spec.ts` |
+| 3 Credit card | P1 | Done | `checkout.spec.ts` |
+| 5 Guest checkout | P1 | Done | `checkout.spec.ts` |
+| 12 Duplicate email | P1 | Done | `register.spec.ts` |
+| 13 Weak password | P1 | Done (3 cases; short password not tested, see below) | `register.spec.ts` |
+| 14 Under 18 | P1 | Done | `register.spec.ts` |
+| 15 Invalid email, phone, postal code | P2 | Done | `register.spec.ts` |
+| 16 Invalid card | P1 | Done (number, expiry, CVV) | `checkout.spec.ts` |
+| 4 Other payment methods | P2 | Deferred | — |
+| 6 Order visible in the account | P1 | Deferred | — |
+| 7 Multi-product order | P1 | Deferred | — |
+| 8, 9 Boundary age, unicode names | P2 | Deferred | — |
+| 10 Prefilled address | P2 | Deferred | — |
+| 17, 18 Address and guest email validation | P2 | Deferred | — |
+
+App findings: a duplicate email returns HTTP 409 (not 422); an invalid card holder name disables Finish but shows no message; the short-password message says 6 characters while 8 are required.
+
 ## Assumptions
 - Source read from GitHub sprint5 (no local `.reference/` clone). The live site wins on any difference.
 - Registration form fields (`data-test`): `first-name`, `last-name`, `dob`, `country`, `postal_code`, `house_number`, `street`, `city`, `state`, `phone`, `email`, `password`; client rules: all required, phone digits only, password 8+ with mixed case, number, symbol, postal code format per country.

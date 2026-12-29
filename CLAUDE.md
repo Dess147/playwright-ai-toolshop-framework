@@ -54,14 +54,15 @@ Completed:
 * Phase 3 — first smoke tests (flat specs) and minimal CI: `tests/ui/home.spec.ts`, `tests/ui/login.spec.ts` (customer login), `tests/api/status.spec.ts`, `tests/api/products.spec.ts`; `.github/workflows/playwright.yml` runs typecheck and the Chromium tests on pull requests and pushes to `main`. All pass on Chromium, Firefox and WebKit. `@playwright/cli` is a devDependency for the `pw-new-test-cli` skill.
 * Phase 4 — API clients and the `api` fixture: `StatusApi`, `ProductsApi`, `AuthApi` in `playwright-utils/api/`, constructed by `ApiManager` (`playwright-utils/fixtures/api-manager.ts`, the single place that reads `API_URL`) and exposed through the `api` fixture in `playwright-utils/fixtures/index.ts`. API specs import `test`/`expect` from `playwright-utils/fixtures`; added `tests/api/auth.spec.ts`. UI specs were still flat at this point.
 * Phase 5 — UI coverage with Page Objects: `PageManager` (`playwright-utils/fixtures/page-manager.ts`) and the `pom` fixture next to `api` in `playwright-utils/fixtures/index.ts`; page objects `HomePage`, `LoginPage`, `AccountPage`, `HeaderComponent`, `ProductListPage`, `ProductDetailPage`, `CartPage` in `playwright-utils/pages/`. All UI specs use `pom`: `home`, `login` (login, unknown-email error, signed-out `/account` redirect), `products` (search, no results, reset search, sort, category and brand filter, paging), `product-details` and `cart` (add, quantity, update, remove). The coverage plan `.claude/pw-plans/phase-5-ui-browsing-pom.md` is done for P0, P1 and the confirmed P2 cases; two P2 cases stay deferred until their open questions are answered (search with spaces/case, out-of-stock product). Checkout and registration were left for Phase 6.
+* Phase 6 — auth reuse, API-first setup and registration/checkout coverage. `tests/setup/auth.setup.ts` logs in as the customer once and saves `.auth/customer.json` (gitignored); `playwright.config.ts` has an `auth-setup` project, a `customer` project (Chromium, `storageState`, specs in `tests/ui/customer/`), and the three browser projects, which ignore `setup/` and `ui/customer/`. API clients `UsersApi` and `CartsApi` join `ApiManager`. `playwright-utils/data/user-builder.ts` has `buildUser()` (API payload) and `buildNewCustomer()` (registration form); its address matches the app's postcode lookup for US 10001 because checkout re-validates city and state against that lookup. `playwright-utils/helpers/browser-session.ts` seeds the token and cart into the browser, and the `customerWithCart` and `guestWithCart` fixtures use it for API-first checkout setup (with cart cleanup). New page objects `RegisterPage` and `CheckoutPage`. Specs: `register` (register and log in, required fields, duplicate email, under 18, format errors, three weak passwords) and `checkout` (cash on delivery, credit card, invalid card, guest). The plan `.claude/pw-plans/phase-6-checkout-registration.md` is done for P0 and P1 plus the credit card, guest and validation cases; other payment methods, multi-product orders, prefilled address and boundary-age cases stay deferred.
 
 Current phase:
 
-* Phase 6 — `storageState` auth reuse (`tests/setup/auth.setup.ts`, per-role projects) and test data builders (`playwright-utils/data/`). Start with `pw-coverage-planner` for checkout and registration, using API-first setup.
+* Phase 7 — CI hardening (Chromium on PRs, all browsers nightly, tags, reports). Known gaps to handle there: CI runs `npm run test:chromium`, which runs the checkout and registration specs (each run registers users and places orders on the shared app) but not the `customer` project, so `tests/ui/customer/` is not run in CI yet.
 
 Next steps:
 
-* Phase 7 — CI hardening (Chromium on PRs, all browsers nightly, tags, reports).
+* Registration and checkout leftovers from the Phase 6 plan, and an admin project once an admin test exists.
 
 ## Commands
 
@@ -103,9 +104,9 @@ Always use the existing npm scripts when an appropriate script is available.
 
 * `playwright.config.ts` — Playwright configuration: test directory, browser projects, reporter, retries, trace settings, `baseURL` from `BASE_URL`, and `testIdAttribute: 'data-test'`.
 * `tsconfig.json` — TypeScript configuration.
-* `tests/ui/` — UI tests. `tests/api/` — API tests. `tests/setup/` — setup projects (from Phase 6).
+* `tests/ui/` — UI tests. `tests/api/` — API tests. `tests/setup/` — auth setup; `tests/ui/customer/` — specs that run signed in as the customer.
 * `.github/workflows/playwright.yml` — CI: typecheck and Chromium smoke tests on PRs and `main`; needs the `TOOLSHOP_CUSTOMER_*` repository secrets for the login test (it skips without them).
-* `playwright-utils/` — support code: `helpers/` (credentials), `api/` (API clients), `fixtures/` (`ApiManager`, `PageManager`, `api` and `pom` fixtures), `pages/` (page objects), and later `data/`. See `.claude/rules/playwright-architecture.md`.
+* `playwright-utils/` — support code: `helpers/` (credentials, browser session seeding), `api/` (API clients), `fixtures/` (`ApiManager`, `PageManager`; `api`, `pom`, `customerWithCart` and `guestWithCart` fixtures), `pages/` (page objects), and `data/` (user builders). See `.claude/rules/playwright-architecture.md`.
 * `.claude/rules/` — `playwright-scripting.md` (locators, assertions, structure), `playwright-architecture.md` (POM, fixtures, auth), `playwright-api.md` (API clients and API tests).
 * `.claude/skills/` — `pw-coverage-planner`, `pw-new-test`, `pw-new-test-cli`, `pw-test-audit`, `pw-refactor-into-pom`, `pw-debug-test`, `pw-debug-live`, `pw-debug-actions`, `pw-pr-description`.
 * `.claude/pw-plans/` — coverage plans written by `pw-coverage-planner`.

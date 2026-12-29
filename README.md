@@ -33,7 +33,9 @@ The application source is not part of this repository. This repository contains 
 
 * Phase 5 — UI coverage with Page Objects: a `PageManager` and the `pom` fixture, with page objects for home, login, account, header, product list, product details and cart. All UI specs use them and cover login (including an unknown email and the signed-out account redirect), search, no results, reset search, sorting, category and brand filters, paging, product details and the cart. Two low-priority cases (search with spaces/case, out-of-stock products) are deferred in `.claude/pw-plans/phase-5-ui-browsing-pom.md`.
 
-Next (Phase 6): `storageState` auth reuse and test data builders, then checkout and registration. After that (Phase 7): CI hardening.
+* Phase 6 — auth reuse, API-first setup, registration and checkout. A setup project logs in as the customer once and saves the session (`storageState`), and a `customer` project runs specs signed in. `UsersApi` and `CartsApi` and the user builders create a customer and a cart through the API; the `customerWithCart` and `guestWithCart` fixtures seed that state into the browser, so checkout tests drive only the steps under test. New specs cover registration (success, required fields, duplicate email, under 18, format errors, weak passwords) and checkout (cash on delivery, credit card, invalid card, guest). Remaining lower-priority cases are listed in `.claude/pw-plans/phase-6-checkout-registration.md`.
+
+Next (Phase 7): CI hardening — Chromium on pull requests, all browsers nightly, tags and reports. CI does not run the `customer` project yet.
 
 ## Test Suite
 
@@ -44,11 +46,18 @@ Next (Phase 6): `storageState` auth reuse and test data builders, then checkout 
 | UI | `tests/ui/products.spec.ts` | Search by name, no results, reset search, sort by price, category and brand filter, paging |
 | UI | `tests/ui/product-details.spec.ts` | Open product details from the list |
 | UI | `tests/ui/cart.spec.ts` | Add to cart, choose quantity, update quantity, remove |
+| UI | `tests/ui/register.spec.ts` | Register and log in, required fields, duplicate email, under 18, email/phone/postal code format, weak passwords |
+| UI | `tests/ui/checkout.spec.ts` | Cash on delivery, credit card, invalid card details, guest checkout (API-created user and cart) |
+| UI (customer) | `tests/ui/customer/account.spec.ts` | Signed-in customer session from the saved `storageState` |
 | API | `tests/api/status.spec.ts` | `GET /status` |
 | API | `tests/api/products.spec.ts` | `GET /products` shape and pagination |
 | API | `tests/api/auth.spec.ts` | `POST /users/login` token for a customer (skips without credentials) and 401 for an unknown user |
+| API | `tests/api/users.spec.ts` | `POST /users/register` creates a customer who can log in, and 409 for a duplicate email |
+| API | `tests/api/carts.spec.ts` | Create a cart, add a product, read it back, delete it |
 
 Add `TOOLSHOP_CUSTOMER_EMAIL` and `TOOLSHOP_CUSTOMER_PASSWORD` as repository secrets so the login test runs in CI.
+
+The registration and checkout tests create real data on the shared hosted app: each run registers new users and places orders, which cannot be deleted. Carts are removed by the tests. Keep repeat runs low (`--repeat-each`) and prefer fewer workers, because many parallel sessions can make the hosted site abort requests.
 
 ## Installation
 
@@ -81,7 +90,7 @@ cp .env.example .env
 ## Running Tests
 
 ```bash
-npm test               # all tests, all browsers
+npm test               # all tests, all browsers, plus the signed-in customer project
 npm run test:chromium  # Chromium only
 npm run test:ui        # Playwright UI mode
 npm run test:headed    # headed browsers
