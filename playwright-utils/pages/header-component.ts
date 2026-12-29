@@ -26,4 +26,10 @@ export class HeaderComponent {
   async expectCartQuantity(quantity: number) {
     await expect(this.page.getByTestId('cart-quantity')).toHaveText(String(quantity));
   }
+
+  async openMyAccount() {
+    await this.page.getByTestId('nav-menu').click();
+    await this.page.getByTestId('nav-my-account').click();
+    await expect(this.page).toHaveURL(/\/account$/);
+  }
 }
