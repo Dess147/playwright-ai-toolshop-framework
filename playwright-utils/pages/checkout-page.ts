@@ -16,12 +16,16 @@ export class CheckoutPage {
     await this.confirmPayment();
   }
 
-  async payWithCreditCard(card: { number: string; expirationDate: string; cvv: string; holderName: string }) {
+  async enterCreditCardDetails(card: { number: string; expirationDate: string; cvv: string; holderName: string }) {
     await this.page.getByTestId('payment-method').selectOption('credit-card');
     await this.page.getByTestId('credit_card_number').fill(card.number);
     await this.page.getByTestId('expiration_date').fill(card.expirationDate);
     await this.page.getByTestId('cvv').fill(card.cvv);
     await this.page.getByTestId('card_holder_name').fill(card.holderName);
+  }
+
+  async payWithCreditCard(card: { number: string; expirationDate: string; cvv: string; holderName: string }) {
+    await this.enterCreditCardDetails(card);
     await this.confirmPayment();
   }
 
@@ -34,5 +38,12 @@ export class CheckoutPage {
 
   async expectOrderConfirmed() {
     await expect(this.page.locator('#order-confirmation')).toHaveText(/Thanks for your order! Your invoice number is \S+\./);
+  }
+
+  async expectPaymentBlocked(errorMessages: string[]) {
+    for (const errorMessage of errorMessages) {
+      await expect(this.page.getByText(errorMessage)).toBeVisible();
+    }
+    await expect(this.page.getByTestId('finish')).toBeDisabled();
   }
 }
